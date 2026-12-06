@@ -17,6 +17,16 @@ O sistema permite que usuários façam upload de planilhas e realizem perguntas 
 A Inteligência Artificial interpreta os dados enviados e fornece respostas, insights e análises de forma automatizada, auxiliando na tomada de decisões baseada em dados.
 
 ---
+# Copiloto Financeiro
+
+Dashboard financeiro inteligente para MEIs e pequenas empresas.
+
+Funcionalidades:
+- Upload de planilhas Excel
+- Dashboard financeiro
+- Análise de receitas e despesas
+- Gráficos interativos
+- Fluxo de caixa
 
 ## ✨ Funcionalidades
 
