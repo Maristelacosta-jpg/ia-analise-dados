@@ -8,9 +8,12 @@ st.set_page_config(
     layout="wide"
 )
 
-genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
-
-model = genai.GenerativeModel("gemini-2.5-flash")
+try:
+    genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
+    model = genai.GenerativeModel("gemini-1.5-flash")
+except Exception as e:
+    st.error(f"Erro ao configurar Gemini: {e}")
+    st.stop()
 
 st.title("🤖 IA para Análise de Dados")
 
@@ -21,35 +24,51 @@ arquivo = st.file_uploader(
 
 if arquivo:
 
-    if arquivo.name.endswith(".csv"):
-        df = pd.read_csv(arquivo)
-    else:
-        df = pd.read_excel(arquivo)
+    try:
+        if arquivo.name.endswith(".csv"):
+            df = pd.read_csv(arquivo)
+        else:
+            df = pd.read_excel(arquivo)
 
-    st.subheader("Prévia dos Dados")
-    st.dataframe(df.head())
+        st.subheader("Prévia dos Dados")
+        st.dataframe(df.head())
 
-    pergunta = st.text_area(
-        "Faça uma pergunta sobre os dados"
-    )
+        pergunta = st.text_area(
+            "Faça uma pergunta sobre os dados"
+        )
 
-    if st.button("Analisar"):
+        if st.button("Analisar"):
 
-        prompt = f"""
-Você é um analista de dados.
+            if not pergunta.strip():
+                st.warning("Digite uma pergunta.")
+                st.stop()
 
-Dados:
+            prompt = f"""
+Você é um analista de dados especialista.
 
-{df.head(100).to_string()}
+Dados da planilha:
+
+{df.head(50).to_string()}
 
 Pergunta:
 {pergunta}
 
-Responda em português.
+Responda em português de forma clara e objetiva.
 """
 
-        with st.spinner("Analisando..."):
-            resposta = model.generate_content(prompt)
+            with st.spinner("Analisando..."):
 
-        st.subheader("Resposta da IA")
-        st.write(resposta.text)
+                try:
+                    resposta = model.generate_content(prompt)
+
+                    if hasattr(resposta, "text"):
+                        st.subheader("Resposta da IA")
+                        st.write(resposta.text)
+                    else:
+                        st.error("A IA não retornou resposta.")
+
+                except Exception as erro:
+                    st.error(f"Erro ao consultar Gemini: {erro}")
+
+    except Exception as erro:
+        st.error(f"Erro ao ler arquivo: {erro}")
