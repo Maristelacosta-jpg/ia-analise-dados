@@ -72,3 +72,31 @@ Responda em português de forma clara e objetiva.
 
     except Exception as erro:
         st.error(f"Erro ao ler arquivo: {erro}")
+
+import streamlit as st
+
+st.set_page_config(
+    page_title="Copiloto Financeiro",
+    page_icon="💰",
+    layout="wide"
+)
+
+st.title("💰 Copiloto Financeiro")
+
+st.markdown("""
+Bem-vinda ao seu dashboard financeiro!
+
+Faça upload de uma planilha para analisar:
+- Receitas
+- Despesas
+- Lucro
+- Fluxo de Caixa
+""")
+
+arquivo = st.file_uploader(
+    "Selecione uma planilha",
+    type=["xlsx", "csv"]
+)
+
+if arquivo:
+    st.success(f"Arquivo carregado: {arquivo.name}")
